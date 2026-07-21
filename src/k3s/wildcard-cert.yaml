@@ -1,0 +1,18 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: wildcard-esherosw-codes
+  namespace: default
+
+spec:
+  secretName: wildcard-esherosw-codes-tls
+
+  issuerRef:
+    name: letsencrypt-cloudflare
+    kind: ClusterIssuer
+
+  commonName: "*.esherosw.codes"
+
+  dnsNames:
+    - "*.esherosw.codes"
+    - "esherosw.codes"
